@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package social_network;
+
+import "common/social_types.proto";
+
+service UserService {
+  rpc RegisterUserWithId(RegisterUserWithIdRequest) returns (Empty);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc ComposeCreatorWithUserId(ComposeCreatorWithUserIdRequest) returns (Creator);
+  rpc GetUserId(GetUserIdRequest) returns (GetUserIdResponse);
+}
+
+message RegisterUserWithIdRequest {
+  int64 req_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string username = 4;
+  string password = 5;
+  int64 user_id = 6;
+}
+
+message LoginRequest {
+  int64 req_id = 1;
+  string username = 2;
+  string password = 3;
+}
+
+message LoginResponse {
+  string token = 1;
+}
+
+message ComposeCreatorWithUserIdRequest {
+  int64 req_id = 1;
+  int64 user_id = 2;
+  string username = 3;
+}
+
+message GetUserIdRequest {
+  int64 req_id = 1;
+  string username = 2;
+}
+
+message GetUserIdResponse {
+  int64 user_id = 1;
+}
