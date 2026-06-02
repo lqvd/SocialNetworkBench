@@ -1,11 +1,13 @@
 syntax = "proto3";
 
-package social_network;
+package snb;
+
+option optimize_for = LITE_RUNTIME;
 
 import "common/social_types.proto";
 
 service UniqueIdService {
-  rpc ComposeUniqueId(ComposeUniqueIdRequest) returns (ComposeUniqueIdResponse)
+  rpc ComposeUniqueId(ComposeUniqueIdRequest) returns (ComposeUniqueIdResponse);
 }
 
 message ComposeUniqueIdRequest {

@@ -1,34 +1,16 @@
 syntax = "proto3";
 
-package social_network;
+package snb;
+
+option optimize_for = LITE_RUNTIME;
 
 import "common/social_types.proto";
 
 service PostStorageService {
   rpc StorePost(StorePostRequest) returns (Empty);
-  rpc ReadPost(ReadPostRequest) returns (ReadPostResponse);
-  rpc ReadPosts(ReadPostsRequest) returns (ReadPostsResponse);
 }
 
 message StorePostRequest {
   int64 req_id = 1;
   Post post = 2;
-}
-
-message ReadPostRequest {
-  int64 req_id = 1;
-  int64 post_id = 2;
-}
-
-message ReadPostResponse {
-  Post post = 1;
-}
-
-message ReadPostsRequest {
-  int64 req_id = 1;
-  repeated int64 post_ids = 2;
-}
-
-message ReadPostsResponse {
-  repeated Post posts = 1;
 }
